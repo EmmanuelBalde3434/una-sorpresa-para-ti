@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-// --- 1. IMPORTS DE FIREBASE ---
 import { db } from '../firebase';
 import { doc, getDoc } from 'firebase/firestore';
 
-// --- ICONOS ---
 import CardGiftcardIcon from '@mui/icons-material/CardGiftcard';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
 import MovieIcon from '@mui/icons-material/Movie';
@@ -16,14 +14,13 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import EmailIcon from '@mui/icons-material/Email';
 import BrushIcon from '@mui/icons-material/Brush';
 
-// Mapeo de íconos fijos para los cupones
 const ICON_MAP = [
-  <RestaurantIcon />, // Cupón 0
-  <MovieIcon />,      // Cupón 1
-  <SpaIcon />,        // Cupón 2
-  <FlightIcon />,     // Cupón 3
-  <LocalBarIcon />,   // Cupón 4
-  <CardGiftcardIcon />// Cupón 5
+  <RestaurantIcon />, 
+  <MovieIcon />,      
+  <SpaIcon />,        
+  <FlightIcon />,     
+  <LocalBarIcon />,   
+  <CardGiftcardIcon />
 ];
 
 export default function LoveLetter() {
@@ -31,17 +28,14 @@ export default function LoveLetter() {
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   
-  // Estados UI
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [redeemed, setRedeemed] = useState([]);
 
-  // --- 2. LÓGICA CORREGIDA PARA LEER DE FIREBASE ---
   useEffect(() => {
     const fetchLetter = async () => {
       const id = searchParams.get('id');
       if (id) {
         try {
-          // Buscamos el documento en la colección "sorpresas" usando el ID del link
           const docRef = doc(db, "sorpresas", id);
           const docSnap = await getDoc(docRef);
 
@@ -49,7 +43,7 @@ export default function LoveLetter() {
             setData(docSnap.data());
           } else {
             console.log("No se encontró la carta");
-            navigate('/'); // Si el ID no existe, vuelve al inicio
+            navigate('/'); 
           }
         } catch (e) {
           console.error("Error recuperando carta:", e);
@@ -70,14 +64,12 @@ export default function LoveLetter() {
 
   if (!data) return null;
 
-  // Aseguramos que existan cupones para mostrar
   const displayCoupons = data.coupons || [];
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-[#fdf2f8] p-4 font-sans relative overflow-x-hidden">
       <div className="fixed inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`}}></div>
       
-      {/* FASE 1: SOBRE DE REGALO */}
       <AnimatePresence>
         {!envelopeOpen && (
           <motion.div
@@ -110,7 +102,6 @@ export default function LoveLetter() {
         )}
       </AnimatePresence>
 
-      {/* FASE 2: CARTA Y CUPONES */}
       {envelopeOpen && (
         <motion.div 
           initial={{ opacity: 0, y: 50 }}
@@ -118,7 +109,6 @@ export default function LoveLetter() {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="w-full max-w-2xl relative z-10 py-8"
         >
-           {/* CARTA */}
            <div 
              className="relative bg-[#fffcf5] p-8 md:p-16 shadow-[0_10px_40px_rgba(0,0,0,0.1)] mx-auto mb-16 transform hover:rotate-1 transition-transform duration-500"
              style={{
@@ -130,7 +120,6 @@ export default function LoveLetter() {
                backgroundSize: '100% 100%, 100% 100%, 200px 200px'
              }}
            >
-              {/* Sello Postal */}
               <div className="absolute top-8 right-8 flex items-center gap-2 opacity-70 rotate-[-5deg]">
                 <div className="w-16 h-20 bg-rose-100 border-4 border-dotted border-rose-300 flex flex-col items-center justify-center p-1 shadow-sm">
                   <FavoriteIcon className="text-rose-400" fontSize="small" />
@@ -160,7 +149,6 @@ export default function LoveLetter() {
               </div>
            </div>
 
-           {/* CUPONES */}
            <div className="text-center mb-8 relative z-20">
               <h3 className="font-serif text-2xl font-bold text-gray-800 mb-2">Cupones de Amor</h3>
               <p className="text-xs text-rose-400 font-bold uppercase tracking-widest">Toca para canjear</p>
@@ -179,7 +167,6 @@ export default function LoveLetter() {
                 } border rounded-2xl p-4 flex items-center gap-4 shadow-sm`}
               >
                 <div className={`p-3 rounded-full ${redeemed.includes(index) ? 'bg-gray-200' : 'bg-rose-50 text-rose-500'}`}>
-                  {/* Usamos el mapa de íconos por índice para asegurar que se vean bonitos */}
                   {ICON_MAP[index] || <CardGiftcardIcon />}
                 </div>
                 <div className="text-left">

@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-// --- SOLO BASE DE DATOS (Lo que sí tienes configurado) ---
 import { db } from '../firebase'; 
 import { collection, addDoc } from 'firebase/firestore';
-
-// ICONOS
 import PlaceIcon from '@mui/icons-material/Place';
 import PersonIcon from '@mui/icons-material/Person';
 import EditIcon from '@mui/icons-material/Edit';
@@ -109,7 +106,7 @@ export default function Generator() {
         className="w-full max-w-xl bg-white/80 backdrop-blur-2xl rounded-[2.5rem] shadow-xl p-6 sm:p-8 border border-white/60 relative z-10 max-h-[90vh] overflow-y-auto"
       >
         <div className="text-center mb-8">
-            <h1 className="text-3xl font-serif font-bold text-gray-800 tracking-tight">Studio Love</h1>
+            <h1 className="text-3xl font-serif font-bold text-gray-800 tracking-tight">Una sorpresa para..</h1>
             <p className="text-gray-500 text-xs mt-2 uppercase tracking-widest font-bold">Personaliza cada detalle</p>
         </div>
 
@@ -155,7 +152,6 @@ export default function Generator() {
                       value={data.location} onChange={(e) => setData({...data, location: e.target.value})} />
                 </div>
 
-                {/* TOGGLE FOTOS */}
                 <div className="flex items-center gap-3 bg-white p-4 rounded-2xl border border-rose-100 cursor-pointer" onClick={() => setData({...data, includePhotos: !data.includePhotos})}>
                     <div className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-colors ${data.includePhotos ? 'bg-rose-500 border-rose-500' : 'border-gray-300'}`}>
                         {data.includePhotos && <CheckCircleIcon style={{ color: 'white', fontSize: 16 }} />}
@@ -165,7 +161,6 @@ export default function Generator() {
                     </div>
                 </div>
 
-                {/* INPUT DE LINKS (SIN STORAGE) */}
                 <AnimatePresence>
                   {data.includePhotos && (
                     <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
@@ -191,7 +186,6 @@ export default function Generator() {
                            Tip: Puedes usar <a href="https://imgbb.com" target="_blank" className="text-rose-500 font-bold underline">imgbb.com</a> para copiar la dirección de la img.
                          </p>
 
-                         {/* LISTA PREVIA */}
                          {data.photos.length > 0 && (
                            <div className="grid grid-cols-3 gap-2">
                               {data.photos.map(photo => (
@@ -223,7 +217,6 @@ export default function Generator() {
               </motion.div>
             ) : (
               <motion.div key="letter" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="space-y-5 overflow-hidden">
-                {/* CAMPOS CARTA (Igual que antes) */}
                 <div className="grid grid-cols-2 gap-4">
                      <div className="group relative">
                         <label className="text-[10px] uppercase font-bold text-gray-400 ml-2">Fecha Sello</label>
@@ -298,7 +291,7 @@ export default function Generator() {
         
         <div className="mt-8 text-center">
             <p className="text-[10px] text-gray-400 font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-1 opacity-50 hover:opacity-100 transition-opacity cursor-default">
-               <CodeIcon style={{ fontSize: 12 }} /> Creado por Emma
+               <CodeIcon style={{ fontSize: 12 }} /> Creado por E.B
             </p>
         </div>
 
